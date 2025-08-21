@@ -2,6 +2,8 @@
 
 一个基于 Docker 的轻量级 PHP 开发环境，支持 PHP-FPM、Nginx 和 MySQL，专为 VSCode 远程开发设计。
 
+LNMP 代表 Linux/Nginx/MySQL/PHP
+
 ## 特性
 
 - PHP 7.4 + Nginx + MySQL 5.7 环境
