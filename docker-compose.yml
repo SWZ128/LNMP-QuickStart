@@ -1,0 +1,45 @@
+services:
+  # PHP 服务
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./www:/var/www/html
+      - ./php/php.ini:/usr/local/etc/php/conf.d/custom.ini
+    networks:
+      - lnmp-network
+
+  # Nginx 服务
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8181:80"
+    volumes:
+      - ./www:/var/www/html
+      - ./nginx/conf:/etc/nginx/conf.d
+      - ./logs/nginx:/var/log/nginx
+    networks:
+      - lnmp-network
+    depends_on:
+      - php
+
+  # MySQL 服务
+  mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app_db
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_password
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+    networks:
+      - lnmp-network
+    ports:
+      - "3306:3306"
+
+# 定义共享网络
+networks:
+  lnmp-network:
+    driver: bridge
